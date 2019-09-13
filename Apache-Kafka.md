@@ -12,9 +12,9 @@ Kafka is generally used for two broad classes of applications:
 For setup and Configuration-https://kafka.apache.org
 
 *Initial Setup
-  ->Download and install Apache Kafka 0.8.1.1 
-  ->Copy the scripts from /bat into /bin/windows of your Kafka installation folder (overwrite existing scripts)
-  ->Copy the property files from /config into /config of your Kafka installation folder (overwrite existing 
+   * Download and install Apache Kafka 0.8.1.1 
+    * Copy the scripts from /bat into /bin/windows of your Kafka installation folder (overwrite existing scripts)
+    * Copy the property files from /config into /config of your Kafka installation folder (overwrite existing 
     files)
 
 *Simple Java Producer (Chapter 5, Page 35ff.)
