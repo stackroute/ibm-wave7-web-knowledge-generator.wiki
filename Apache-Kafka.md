@@ -1,69 +1,141 @@
-Introduction
-Apache Kafka® is a distributed streaming platform. What exactly does that mean?
-A streaming platform has three key capabilities:
+Simple spring boot kafka code to verify that we can send some message and receive back 
 
-  Publish and subscribe to streams of records, similar to a message queue or enterprise messaging system.
-  Store streams of records in a fault-tolerant durable way.
-  Process streams of records as they occur.
-Kafka is generally used for two broad classes of applications:
+NOTE: 
 
-  Building real-time streaming data pipelines that reliably get data between systems or applications
-  Building real-time streaming applications that transform or react to the streams of data
-For setup and Configuration-https://kafka.apache.org
+1.	Ensure that zookeeper and kafka are up in your local machine before running this code
 
-*Initial Setup
-   * Download and install Apache Kafka 0.8.1.1 
-    * Copy the scripts from /bat into /bin/windows of your Kafka installation folder (overwrite existing scripts)
-    * Copy the property files from /config into /config of your Kafka installation folder (overwrite existing 
-    files)
+2.	Create a topic with name test1 where we should push the messages
 
-*Simple Java Producer (Chapter 5, Page 35ff.)
-   ->Open command line in your Kafka installation folder
-   ->Launch Zookeeper with .\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties
-   ->Open a second command line in your Kafka installation folder
-   ->Launch single Kafka broker: .\bin\windows\kafka-server-start.bat .\config\server.properties
-   ->Open a third command line in your Kafka installation folder
-   ->Create a topic: .\bin\windows\kafka-topics.bat --create --zookeeper localhost:2181 --replication-factor 1 - 
-   -partitions 1 --topic test
-   ->Start a console consumer for that topic: .\bin\windows\kafka-console-consumer.bat --zookeeper 
-       localhost:2181 --topic test --from-beginning
-   ->From a fourth command line or your IDE run SimpleProducer with topic and message as arguments: java 
-       SimpleProducer test HelloKafka
-   ->The message HelloKafka should appear in the console consumer's log
 
-*Java Producer with Message Partitioning (Chapter 5, Page 37ff.)
-   ->Open command line in your Kafka installation folder
-   ->Launch Zookeeper with .\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties
-   ->Open a second command line in your Kafka installation folder
-   ->Launch first Kafka broker: .\bin\windows\kafka-server-start.bat .\config\server-1.properties
-   ->Open a third command line in your Kafka installation folder
-   ->Launch second Kafka broker: .\bin\windows\kafka-server-start.bat .\config\server-2.properties
-   ->Open a fourth command line in your Kafka installation folder
-   ->Create a topic: .\bin\windows\kafka-topics.bat --create --zookeeper localhost:2181 --replication-factor 2 - 
-     -partitions 4 --topic kafkatest
-   ->Start a console consumer for that topic: .\bin\windows\kafka-console-consumer.bat --zookeeper 
-     localhost:2181 --topic kafkatest --from-beginning
-   ->From a fifth command line or your IDE run MultiBrokerProducer with topic as argument: java 
-      MultiBrokerProducer kafkatest
-   ->Ten messages starting with This message is for key - (...) should appear in the console consumer's log
 
-*Simple High Level Java Consumer (Chapter 6, Page 47ff.)
-    ->Launch multi-broker Kafka cluster and create topic kafkatest as described in step 1-8 of Java Producer 
-       with Message Partitioning
-    ->From another command line or your IDE run SimpleHLConsumer with topic as argument: java SimpleHLConsumer 
-       kafkatest
-    ->From another command line or your IDE run MultiBrokerProducer with same topic as argument: java 
-       MultiBrokerProducer kafkatest
-    ->Ten messages starting with This message is for key - (...) should appear in the log of the 
-      SimpleHLConsumer
-*Multithreaded Consumer for Multipartition Topics (Chapter 6, Page 50ff.)
-    ->Launch multi-broker Kafka cluster and create topic kafkatest as described in step 1-8 of Java Producer 
-      with Message Partitioning
-    ->From another command line or your IDE run MultiThreadHLConsumer with topic and number of threads as 
-       argument: java MultiThreadHLConsumer kafkatest 4
-    ->From another command line continuously produce messages by running MultiBrokerProducer several times in a 
-       row: java MultiBrokerProducer kafkatest (Note: You       must      
-    ->start producing messages within 10sec after starting the consumer class, otherwise the consumer will shut 
-       down)
-    ->Messages starting with Message from thread (...) should appear in the log of the MultiThreadHLConsumer 
-      spread among the four threads
+
+
+
+
+Setup for Kafka:
+
+
+1.  Downloading and Extracting the Kafka Binaries
+
+    mkdir ~/kafka
+    This will be the base directory of the Kafka installation:
+
+    Use curl to download the Kafka binaries:
+    curl "http://www-eu.apache.org/dist/kafka/1.1.0/kafka_2.12-1.1.0.tgz" -o ~/Downloads/kafka.tgz
+    
+    Extract the archive you downloaded using the tar command:
+    tar -xvzf ~/Downloads/kafka.tgz --strip 1
+
+    We specify the --strip 1 flag to ensure that the archive's contents are extracted in ~/kafka/ itself and not in another directory (such as ~/kafka/kafka_2.12-1.1.0/) inside of it.
+    
+    Now that we've downloaded and extracted the binaries successfully, we can move on configuring to Kafka to allow for topic deletion.
+
+2.  Configuring the Kafka Server
+
+    Kafka's default behavior will not allow us to delete a topic, the category, group, or feed name to which messages can be published. To modify this, let's edit the configuration file.
+    
+    Kafka's configuration options are specified in server.properties. Open this file with nano or your favorite editor:
+    nano ~/kafka/config/server.properties
+    
+    Let's add a setting that will allow us to delete Kafka topics. Add the following to the bottom of the file:
+    ~/kafka/config/server.properties
+    delete.topic.enable = true
+    
+    Save the file, and exit nano. Now that we've configured Kafka, we can move on to creating systemd unit files for running and enabling it on startup.
+
+3.  Creating Systemd Unit Files and Starting the Kafka Server
+
+    In this section, we will create systemd unit files for the Kafka service. This will help us perform common service actions such as starting, stopping, and restarting Kafka in a manner consistent with other Linux services.
+
+    Zookeeper is a service that Kafka uses to manage its cluster state and configurations. It is commonly used in many distributed systems as an integral component. If you would like to know more about it, visit the official Zookeeper docs.
+
+    Create the unit file for zookeeper:
+        sudo nano /etc/systemd/system/zookeeper.service
+    
+    Enter the following unit definition into the file:
+        [Unit]
+        Requires=network.target remote-fs.target
+        After=network.target remote-fs.target
+
+        [Service]
+        Type=simple
+        ExecStart=/home/ashutosh/kafka/bin/zookeeper-server-start.sh /home/ashutosh/kafka/config/zookeeper.properties
+        ExecStop=/home/ashutosh/kafka/bin/zookeeper-server-stop.sh
+        Restart=on-abnormal
+        [Install]
+        WantedBy=multi-user.target
+
+    The [Unit] section specifies that Zookeeper requires networking and the filesystem to be ready before it can start.
+
+    The [Service] section specifies that systemd should use the zookeeper-server-start.sh and zookeeper-server-stop.sh shell files for starting and stopping the service. It also specifies that Zookeeper should be restarted automatically if it exits abnormally.
+
+    Next, create the systemd service file for kafka:
+        sudo nano /etc/systemd/system/kafka.service
+    
+    Enter the following unit definition into the file:
+        [Unit]
+        Requires=zookeeper.service
+        After=zookeeper.service
+
+        [Service]
+        Type=simple
+        ExecStart=/bin/sh -c '/home/ashutosh/kafka/bin/kafka-server-start.sh /home/ashutosh/kafka/config/server.properties > /home/ashutosh/kafka/kafka.log 2>&1'
+        ExecStop=/home/ashutosh/kafka/bin/kafka-server-stop.sh
+        Restart=on-abnormal
+
+        [Install]
+        WantedBy=multi-user.target
+    
+    The [Unit] section specifies that this unit file depends on zookeeper.service. This will ensure that zookeeper gets started automatically when the kafa service starts.
+
+    The [Service] section specifies that systemd should use the kafka-server-start.sh and kafka-server-stop.sh shell files for starting and stopping the service. It also specifies that Kafka should be restarted automatically if it exits abnormally.
+
+    Now that the units have been defined, start Kafka with the following command:
+        sudo systemctl start kafka
+    
+    To ensure that the server has started successfully, check the journal logs for the kafka unit:
+        journalctl -u kafka
+
+
+    You should see output similar to the following:
+    Output
+    Aug 06 15:47:20 ashutosh-stackroute systemd[1]: Started kafka.service.
+
+    You now have a Kafka server listening on port 9092.
+
+    While we have started the kafka service, if we were to reboot our server, it would not be started automatically. To enable kafka on server boot, run:
+
+    sudo systemctl enable kafka
+    Now that we've started and enabled the services, let's check the installation.
+
+4 — Testing the Installation
+    Let's publish and consume a "Hello World" message to make sure the Kafka server is behaving correctly. Publishing messages in Kafka requires:
+
+    A producer, which enables the publication of records and data to topics.
+    A consumer, which reads messages and data from topics.
+    First, create a topic named test1 by typing:
+
+        ~/kafka/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test1
+
+    You can create a producer from the command line using the kafka-console-producer.sh script. It expects the Kafka server's hostname, port, and a topic name as arguments.
+
+    Publish the string "Hello, World" to the test1 topic by typing:
+
+        echo "Hello, World" | ~/kafka/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test1 > /dev/null
+    
+    Next, you can create a Kafka consumer using the kafka-console-consumer.sh script. It expects the ZooKeeper server's hostname and port, along with a topic name as arguments.
+    
+    The following command consumes messages from test1. Note the use of the --from-beginning flag, which allows the consumption of messages that were published before the consumer was started:
+
+        ~/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test1 --from-beginning
+
+    If there are no configuration issues, you should see Hello, World in your terminal:
+
+    Output
+    Hello, World
+
+    The script will continue to run, waiting for more messages to be published to the topic. Feel free to open a new terminal and start a producer to publish a few more messages. You should be able to see them all in the consumer's output.
+
+    When you are done testing, press CTRL+C to stop the consumer script. Now that we have tested the installation, let's move on to installing KafkaT.
+
+ 
