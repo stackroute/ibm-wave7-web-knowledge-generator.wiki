@@ -35,3 +35,4 @@
    ->A plain mvn clean install will only build the individual jar files.
 
    ->Test execution is, of course, part of the build.
+For further reading-https://neo4j.com
