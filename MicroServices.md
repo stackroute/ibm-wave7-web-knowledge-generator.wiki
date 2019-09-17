@@ -26,17 +26,17 @@
     8. search-NLP-service
     9. web-search-service
 
-** movie-names-service**
+**movie-names-service**
 
     The domain-expert upload the CSV file from frontend where it contains the movie names and these names are stored in the form of array strings. Again this will be  converted to JSON format and stored in MONGODB. 
 
-** fetch-webpage-service**
-** keyword-phrase-service **
-** domainExpert-authentication-service**
-** neo4j-command-service**
-** neo4j-fetchDataBase-service**
-** notification-service**
-** search-NLP-service**
+**fetch-webpage-service**
+**keyword-phrase-service **
+**domainExpert-authentication-service**
+**neo4j-command-service**
+**neo4j-fetchDataBase-service**
+**notification-service**
+**search-NLP-service**
 ** web-search-service**
 
 
