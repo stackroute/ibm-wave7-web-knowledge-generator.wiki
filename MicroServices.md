@@ -28,16 +28,44 @@
 
 **movie-names-service**
 
-    The domain-expert upload the CSV file from frontend where it contains the movie names and these names are stored in the form of array strings. Again this will be  converted to JSON format and stored in MONGODB. 
+    The domain-expert upload the CSV file from frontend where it contains the movie names and these names are 
+    stored in the form of array strings. Again this array string will be  converted to JSON format and stored in 
+    MONGODB. 
 
 **fetch-webpage-service**
-**keyword-phrase-service **
+
+**keyword-phrase-service**
+
+    This microservice needs data from the fetch-webpage miroservice and that data will be converted into key- 
+    value pairs in the form of JSON format.
+
 **domainExpert-authentication-service**
+
+    Initially the username & password of domian-expert are stored in the database. This microservice checks the 
+    credentials of domian-expert given with the database credentials. By hiting the API it has to show the 
+    message that whether it is successfully saved or not. 
+
 **neo4j-command-service**
+     The Neo4j database service needs the json data for creating the nodes & releations in the form of Neo4j 
+     graph.
+
 **neo4j-fetchDataBase-service**
+
+     This microservice needs the Json data from the Search-NLP-Service and generates the Json data answers.  
+
 **notification-service**
+
+     This microservice takes the search string from the angular frontend and passes to the search-nlp-service. It’s also used for notify the user.
+
 **search-NLP-service**
-** web-search-service**
+
+    This microservice takes the search string and generates a JSON data by using some                 
+    standford NLP & self made dictionaries.
+
+**web-search-service**
+
+    This microservice takes the string array which is produced from the movie-name service and generates the 
+    links regarding to the concepts[movie names] of CSV file.
 
 
 
