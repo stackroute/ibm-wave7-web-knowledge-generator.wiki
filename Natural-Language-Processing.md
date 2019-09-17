@@ -1,4 +1,4 @@
-## _## Natural Language Processing:_
+### Natural Language Processing:_
 
 **Stanford CoreNLP** provides a set of human language technology tools. It can give the base forms of words, their parts of speech, whether they are names of companies, people, etc., normalize dates, times, and numeric quantities, mark up the structure of sentences in terms of phrases and syntactic dependencies, indicate which noun phrases refer to the same entities, indicate sentiment, extract particular or open-class relations between entity mentions, get the quotes people said, etc.
 
@@ -24,7 +24,7 @@ the open information extraction tools.
 
 
 
-### # DOWNLOAD:
+### DOWNLOAD:
 
 **Stanford CoreNLP** can be downloaded via the link below. This will download a large (~500 MB) zip file containing (1) the CoreNLP code jar, 
 (2) the CoreNLP models jar (required in your classpath for most tasks), 
