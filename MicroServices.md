@@ -29,8 +29,7 @@
 **movie-names-service**
 
     The domain-expert upload the CSV file from frontend where it contains the movie names and these names are 
-    stored in the form of array strings. Again this array string will be  converted to JSON format and stored in 
-    MONGODB. 
+    stored in the form of array strings.By hiting the API the array string will be stored in MONGODB. 
 
 **fetch-webpage-service**
 
@@ -56,7 +55,8 @@
 
 **notification-service**
 
-     This microservice takes the search string from the angular frontend and passes to the search-nlp-service. It’s also used for notify the user.
+     This microservice takes the search string from the angular frontend and passes to the search-nlp-service. 
+     It’s also used for notify the user.
 
 **search-NLP-service**
 
