@@ -35,18 +35,18 @@ This is a small Node.js API that returns random words upon request.
  
 *import the module in app.module.ts
 
-    import { SpeechService } from './speech.service';
+        import { SpeechService } from './speech.service';
 
 *In service class import the following 
 
-   import { Injectable, NgZone } from '@angular/core';
-   import { Subject } from 'rxjs/Subject';
+       import { Injectable, NgZone } from '@angular/core';
+       import { Subject } from 'rxjs/Subject';
 
 * declare the annyang variable with a type of any. This will prevent TypeScript errors.
     
-   declare var annyang: any;
+       declare var annyang: any;
 
 
 *refer this document for further understanding
 
-    https://auth0.com/blog/rxjs-advanced-tutorial-with-angular-web-speech-part-1/
+       https://auth0.com/blog/rxjs-advanced-tutorial-with-angular-web-speech-part-1/
