@@ -3,6 +3,7 @@
 **Stanford CoreNLP** provides a set of human language technology tools. It can give the base forms of words, their parts of speech, whether they are names of companies, people, etc., normalize dates, times, and numeric quantities, mark up the structure of sentences in terms of phrases and syntactic dependencies, indicate which noun phrases refer to the same entities, indicate sentiment, extract particular or open-class relations between entity mentions, get the quotes people said, etc.
 
 Choose Stanford CoreNLP if you need:
+
 An integrated NLP toolkit with a broad range of grammatical analysis tools
 A fast, robust annotator for arbitrary texts, widely used in production
 A modern, regularly updated package, with the overall highest quality text analytics
@@ -21,9 +22,11 @@ the open information extraction tools.
 
 
 
+
+
 DOWNLOAD:
 
-Stanford CoreNLP can be downloaded via the link below. This will download a large (~500 MB) zip file containing (1) the CoreNLP code jar, 
+**Stanford CoreNLP** can be downloaded via the link below. This will download a large (~500 MB) zip file containing (1) the CoreNLP code jar, 
 (2) the CoreNLP models jar (required in your classpath for most tasks), 
 (3) the libraries required to run CoreNLP, and 
 (4) documentation / source code for the project. Unzip this file, open the folder that results and you’re ready to use it.
@@ -32,9 +35,13 @@ https://stanfordnlp.github.io/CoreNLP/download.html
 Alternatively, Stanford CoreNLP is available on Maven Central.
 
 
+
+
 HUMAN LANGUAGES SUPPORTED:
 
 The basic distribution provides model files for the analysis of well-edited English, but the engine is compatible with models for other languages. In the table above, we provide packaged models for Arabic, Chinese, French, German, and Spanish. We also provide two jars that contain all of our English models, which include various variant models, and in particular models optimized for working with uncased English (e.g., mostly or all either uppercase or lowercase). There is also some third party support for additional languages (and we would welcome more!). You can find out more about using CoreNLP with various human languages on the other human languages page.
+
+
 
 
 PROGRAMMING LANGUAGES AND OPERATING SYSTEMS:
@@ -44,9 +51,13 @@ You need to have Java installed to run CoreNLP. However, you can interact with C
 You can use Stanford CoreNLP from the command-line, via its original Java programmatic API, via the object-oriented simple API, via third party APIs for most major modern programming languages, or via a web service. It works on Linux, macOS, and Windows.
 
 
+
+
 LICENSE:
 
 The full Stanford CoreNLP is licensed under the GNU General Public License v3 or later. More precisely, all the Stanford NLP code is GPL v2+, but CoreNLP uses some Apache-licensed libraries, and so our understanding is that the the composite is correctly licensed as v3+. You can run almost all of CoreNLP under GPL v2; you simply need to omit the time-related libraries, and then you lose the functionality of SUTime. Note that the license is the full GPL, which allows many free uses, but not its use in proprietary software which is distributed to others. For distributors of proprietary software, CoreNLP is also available from Stanford under a commercial licensing You can contact us at java-nlp-support@lists.stanford.edu. If you don’t need a commercial license, but would like to support maintenance of these tools, we welcome gift funding: use this form and write “Stanford NLP Group open source software” in the Special Instructions.
+
+
 
 
 BIBLIOGRAPHY:
